@@ -1,0 +1,574 @@
+/* ─────────────────────────────────────────────
+   LUXURY COSMETICS — Global Styles
+   ------------------------------------------------
+   Aesthetic: Dark editorial luxury / atelier noir
+   Fonts: Cormorant Garamond (display) + Tenor Sans (body)
+   ───────────────────────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Tenor+Sans&family=Montserrat:wght@200;300;400;500&display=swap");
+
+:root {
+  --black: #060606;
+  --charcoal: #111111;
+  --smoke: #1c1c1c;
+  --gold: #c9a96e;
+  --gold-lt: #e8d4aa;
+  --gold-dk: #8b6a35;
+  --cream: #f5f0e8;
+  --muted: #7a7166;
+  --border: rgba(201, 169, 110, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: "Tenor Sans", serif;
+  min-height: 100vh;
+}
+
+.display {
+  font-family: "Cormorant Garamond", serif;
+}
+
+.mono {
+  font-family: "Montserrat", sans-serif;
+}
+
+/* ── Gold shimmer text ── */
+.gold-text {
+  background: linear-gradient(
+    90deg,
+    var(--gold-dk) 0%,
+    var(--gold-lt) 40%,
+    var(--gold) 60%,
+    var(--gold-dk) 100%
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 300% center;
+  }
+}
+
+/* ── Reveal animation ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.15s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.3s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.45s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.6s;
+}
+
+/* ── Section titles ── */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-header .display {
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.section-eyebrow {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  max-width: 680px;
+  margin: 1rem auto 0;
+  color: rgba(245, 240, 232, 0.75);
+  line-height: 1.8;
+}
+
+.gold-rule {
+  width: clamp(80px, 24vw, 220px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.5rem auto 0;
+}
+
+/* ── Layout utilities ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dk) 100%);
+  color: var(--black);
+  letter-spacing: 0.18em;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.9rem 2.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--gold-lt) 0%, var(--gold) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(201, 169, 110, 0.35);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  padding: 0.85rem 2.4rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  background: rgba(201, 169, 110, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ── Nav ── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 1.4rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition:
+    background 0.4s ease,
+    backdrop-filter 0.4s ease;
+}
+
+.nav.scrolled {
+  background: rgba(6, 6, 6, 0.85);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 232, 0.7);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 4rem 6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 80% 80% at 70% 30%,
+      rgba(201, 169, 110, 0.06) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 60% at 20% 80%,
+      rgba(139, 106, 53, 0.08) 0%,
+      transparent 60%
+    ),
+    linear-gradient(180deg, #0a0808 0%, #060606 100%);
+}
+
+.hero-ornament {
+  position: absolute;
+  top: 12%;
+  right: 8%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 169, 110, 0.12);
+  animation: rotate 30s linear infinite;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-ornament::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 1px dashed rgba(201, 169, 110, 0.08);
+}
+
+.hero-ornament-slides {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.hero-ornament-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: flex;
+  opacity: 0;
+  transition: opacity 3s ease-in-out;
+  animation: slideFade 6s infinite;
+}
+
+.hero-ornament-slide:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.hero-ornament-slide:nth-child(2) {
+  animation-delay: 2s;
+}
+
+.hero-ornament-slide:nth-child(3) {
+  animation-delay: 4s;
+}
+
+@keyframes slideFade {
+  0%,
+  16.66% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Grain overlay ── */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Section titles ── */
+.section-eyebrow {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+/* ── Product cards ── */
+.product-card {
+  border: 1px solid var(--border);
+  transition:
+    border-color 0.4s,
+    transform 0.4s;
+  background: var(--charcoal);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  border-color: rgba(201, 169, 110, 0.5);
+  transform: translateY(-6px);
+}
+
+.product-img {
+  height: 300px;
+  background: var(--smoke);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.ritual-img {
+  width: 100%;
+  aspect-ratio: 100%;
+  object-fit: cover;
+  border: 1.5px solid rgba(201, 169, 110, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(201, 169, 110, 0.12);
+}
+.product-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: translateY(0);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+  z-index: 1;
+}
+
+.product-card:hover .product-image {
+  transform: translateY(0%) scale(1.08);
+}
+
+.product-img::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 6, 6, 0.92) 0%,
+    rgba(6, 6, 6, 0.76) 35%,
+    rgba(6, 6, 6, 0.85) 70%
+  );
+  transform: translateY(0);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
+  z-index: 2;
+}
+
+.product-card:hover .product-img::before {
+  transform: translateY(-100%);
+}
+
+.product-img::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  background: linear-gradient(180deg, transparent 60%, rgba(6, 6, 6, 0.4) 100%);
+}
+
+.product-icon {
+  position: relative;
+  z-index: 3;
+  opacity: 1;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1),
+    opacity 0.45s ease;
+}
+
+@keyframes twinkleFade {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+  20% {
+    opacity: 0.9;
+    transform: translateY(-4px) scale(1.05);
+    filter: brightness(1.4);
+  }
+  45% {
+    opacity: 0.7;
+    transform: translateY(-7px) scale(0.98);
+    filter: brightness(1.2);
+  }
+  70% {
+    opacity: 0.5;
+    transform: translateY(-9px) scale(1.08);
+    filter: brightness(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(1.1);
+    filter: brightness(1.1);
+  }
+}
+
+.product-card:hover .product-icon {
+  animation: twinkleFade 0.6s ease forwards;
+}
+
+.testimonial-card::before {
+  content: '"';
+  font-family: "Cormorant Garamond", serif;
+  font-size: 6rem;
+  color: rgba(201, 169, 110, 0.15);
+  position: absolute;
+  top: -0.5rem;
+  left: 1.5rem;
+  line-height: 1;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(201, 169, 110, 0.45);
+}
+
+/* ── Lead capture ── */
+.capture-section {
+  background:
+    radial-gradient(
+      ellipse 60% 80% at 50% 50%,
+      rgba(201, 169, 110, 0.07) 0%,
+      transparent 70%
+    ),
+    var(--charcoal);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.email-input {
+  background: transparent;
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  color: var(--cream);
+  padding: 0.9rem 1.5rem;
+  font-family: "Tenor Sans", serif;
+  font-size: 0.9rem;
+  width: 100%;
+  transition: border-color 0.3s;
+}
+
+.email-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.email-input::placeholder {
+  color: var(--muted);
+}
+
+/* ── Footer ── */
+.footer {
+  background: #030303;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Stars ── */
+.stars {
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+/* ── Animations ── */
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero {
+    padding: 0 1.5rem 4rem;
+  }
+
+  .nav {
+    padding: 1.2rem 1.5rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero-ornament {
+    width: 220px;
+    height: 220px;
+  }
+}

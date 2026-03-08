@@ -1,0 +1,32 @@
+export const PRODUCTS = [
+  {
+    id: 1,
+    category: "Skincare",
+    name: "Lumielle Purifying Cleanser",
+    tagline: "A delicate purifying cleanser. Perfectly clean, perfectly radiant.",
+    price: "$75",
+    color: "from-[#2a1f0e] to-[#1a1208]",
+    icon: "✦",
+    image: "/assets/products/cleanser.png",
+  },
+  {
+    id: 2,
+    category: "Skincare",
+    name: "Velvet Élixir Serum",
+    tagline: "Second-skin coverage. All-day radiance.",
+    price: "$120",
+    color: "from-[#1e1a2e] to-[#13111e]",
+    icon: "◈",
+    image: "/assets/products/velvet_elixir_serum.png",
+  },
+  {
+    id: 3,
+    category: "Fragrance",
+    name: "Noir de Minuit Parfum",
+    tagline: "An olfactory journey of midnight luxury.",
+    price: "$285",
+    color: "from-[#0e1a1e] to-[#091214]",
+    icon: "❋",
+    image: "/assets/products/noir_de_minuit.png",
+  },
+];
