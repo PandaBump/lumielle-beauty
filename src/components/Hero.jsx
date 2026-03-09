@@ -12,6 +12,13 @@ export default function Hero({ scrollY }) {
           transform: `translateY(${heroParallax * 0.2}px) rotate(${heroParallax * 0.05}deg)`,
         }}
       >
+        <Reveal>
+          <div className='display gold-text'
+        >
+          <h1 style={{ fontSize: "clamp(3rem, 7vw, 6.5rem)" }}>ML</h1>
+        </div>
+        </Reveal>
+        
         <div className="hero-ornament-slides">
           <img
             src="/assets/products/rotating_slide_1.webp"
